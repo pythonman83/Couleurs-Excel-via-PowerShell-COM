@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guide de référence complet : couleurs Excel via PowerShell COM. ColorIndex, RGB, BGR, Interior.Color, Font.Color, Borders. Ressources Microsoft Learn 2026 et convertisseur interactif.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="MODE 83 — Formation TSSR Draguignan">
+  <meta name="keywords" content="PowerShell, Excel, COM, ColorIndex, RGB, BGR, Interior.Color, Font.Color, automatisation, TSSR">
+  <meta property="og:title" content="Couleurs Excel via PowerShell COM — Guide de référence 2026">
+  <meta property="og:description" content="Ressources officielles, propriétés COM et convertisseur interactif RGB→BGR pour coloriser Excel via PowerShell.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="theme-color" content="#0b1628">
+  
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Couleurs Excel via PowerShell COM — Guide de référence",
+    "description": "Guide complet sur l'utilisation des couleurs Excel via PowerShell et l'automatisation COM : ColorIndex, RGB, BGR, Interior.Color, Font.Color.",
+    "author": { "@type": "Organization", "name": "MODE 83", "address": { "@type": "PostalAddress", "addressLocality": "Draguignan", "addressRegion": "Var", "addressCountry": "FR" } },
+    "datePublished": "2026-05-12",
+    "inLanguage": "fr",
+    "educationalLevel": "intermediate",
+    "teaches": "PowerShell COM Automation, Excel VBA Colors"
+  }
+  </script>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <!-- Google Fonts (exactement tels que spécifiés) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.0 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
+        crossorigin="anonymous">
+
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+  <!-- Favicon principal -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+
+  <!-- Version haute résolution -->
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+
+  <!-- Option WebP moderne -->
+  <link rel="icon" type="image/webp" href="images/favicon.webp">
+
+  <!-- Compatibilité Apple -->
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+
+  <title>Couleurs Excel via PowerShell COM — Guide de référence 2026 | MODE 83</title>
+
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+  
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════
+     SKIP LINK
+═══════════════════════════════════════════ -->
+<a href="#contenu-principal" class="skip-link">Aller au contenu principal</a>
+
+<!-- ═══════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════ -->
+<header role="banner" class="site-header">
+  <div class="container">
+    <div class="header-img-wrap" role="img"
+         aria-label="Logo Couleurs Excel via PowerShell COM">
+      <img src="images/favicon.webp"
+           alt=""
+           class="header-img"
+           width="175"
+           height="175"
+           loading="eager"
+           decoding="async">
+    </div>
+    <div class="header-badge" aria-label="Formation MODE 83 · TSSR · Draguignan">
+      <i class="bi bi-terminal-fill" aria-hidden="true"></i>
+      MODE&nbsp;83 · Formation&nbsp;TSSR · Draguignan&nbsp;(83)
+    </div>
+    <h1>Couleurs Excel via PowerShell&nbsp;<abbr title="Component Object Model">COM</abbr></h1>
+    <p class="header-lead">
+      Guide de référence complet — Ressources officielles, propriétés COM
+      et convertisseur interactif RGB&nbsp;→&nbsp;BGR
+    </p>
+    <div class="header-meta" role="list" aria-label="Métadonnées de l'article">
+      <!-- <div class="header-meta-item" role="listitem">
+        <i class="bi bi-calendar3" aria-hidden="true"></i>
+        <span><time datetime="2026-05">Mai 2026</time></span>
+      </div> -->
+      <div class="header-meta-item" role="listitem">
+        <i class="bi bi-tag-fill" aria-hidden="true"></i>
+        <span>PowerShell · Excel · COM&nbsp;Automation</span>
+      </div>
+      <div class="header-meta-item" role="listitem">
+        <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+        <span>Niveau TSSR — Windows&nbsp;Administration</span>
+      </div>
+      <div class="header-meta-item" role="listitem">
+        <i class="bi bi-clock-fill" aria-hidden="true"></i>
+        <time id="liveClock" datetime=""
+              aria-label="Horloge en temps réel">
+          Chargement…
+        </time>
+        <div class="header-meta-item" role="listitem">
+        <i class="bi bi-cloud-sun-fill" aria-hidden="true" id="weatherIcon"></i>
+        <span id="liveWeather"
+              aria-live="polite"
+              aria-atomic="true"
+              aria-label="Météo en cours de chargement">
+          Localisation…
+        </span>
+      </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION PRINCIPALE
+═══════════════════════════════════════════ -->
+<nav role="navigation" aria-label="Sections de la page" class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <ul class="nav-list" role="list">
+        <li role="listitem"><a href="#microsoft-learn">Microsoft Learn</a></li>
+        <li role="listitem"><a href="#aide-memoire">Aide-mémoire</a></li>
+        <li role="listitem"><a href="#proprietes-com">Propriétés COM</a></li>
+        <li role="listitem"><a href="#piege-bgr">⚠ Piège BGR</a></li>
+        <li role="listitem"><a href="#convertisseur">Convertisseur</a></li>
+      </ul>
+      <button class="theme-toggle"
+              id="themeToggle"
+              type="button"
+              aria-label="Basculer en mode sombre"
+              aria-pressed="false">
+        <i class="bi bi-moon-stars-fill" aria-hidden="true" id="themeIcon"></i>
+        <span id="themeLabel">Mode sombre</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     CONTENU PRINCIPAL
+═══════════════════════════════════════════ -->
+<main id="contenu-principal" role="main" class="main-content">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- ──── COLONNE PRINCIPALE ──── -->
+      <div class="col-lg-8">
+
+        <!-- ── SECTION 1 : Microsoft Learn ── -->
+        <section id="microsoft-learn" aria-labelledby="h2-mslearn" class="content-section">
+          <h2 id="h2-mslearn" class="section-title">
+            <i class="bi bi-book-fill" aria-hidden="true"></i>
+            Références officielles Microsoft Learn
+          </h2>
+          <p>Ces trois pages de la documentation officielle sont les <strong>références indispensables</strong> pour manipuler les couleurs dans Excel via l'API COM (VBA / PowerShell).</p>
+
+          <a href="https://learn.microsoft.com/fr-fr/office/vba/api/excel.interior.color"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="resource-card"
+             aria-label="Documentation Interior.Color — couleur de fond de cellule, s'ouvre dans un nouvel onglet">
+            <i class="bi bi-box-fill resource-icon" aria-hidden="true"></i>
+            <div>
+              <div class="resource-title"><code>Interior.Color</code></div>
+              <div class="resource-desc">Couleur de fond (arrière-plan) d'une cellule</div>
+              <div class="resource-url">learn.microsoft.com/fr-fr/office/vba/api/excel.interior.color</div>
+            </div>
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          </a>
+
+          <a href="https://learn.microsoft.com/fr-fr/office/vba/api/excel.xlcolorindex"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="resource-card"
+             aria-label="Documentation XlColorIndex — palette de 56 couleurs indexées, s'ouvre dans un nouvel onglet">
+            <i class="bi bi-palette-fill resource-icon" aria-hidden="true"></i>
+            <div>
+              <div class="resource-title"><code>XlColorIndex</code></div>
+              <div class="resource-desc">Palette de 56 couleurs indexées (1–56). Valeur <code>-4142</code> = aucune couleur</div>
+              <div class="resource-url">learn.microsoft.com/fr-fr/office/vba/api/excel.xlcolorindex</div>
+            </div>
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          </a>
+
+          <a href="https://learn.microsoft.com/fr-fr/office/vba/api/excel.xlrgbcolor"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="resource-card"
+             aria-label="Documentation XlRgbColor — énumération de couleurs nommées, s'ouvre dans un nouvel onglet">
+            <i class="bi bi-droplet-fill resource-icon" aria-hidden="true"></i>
+            <div>
+              <div class="resource-title"><code>XlRgbColor</code></div>
+              <div class="resource-desc">Énumération d'environ 50 couleurs nommées (<code>rgbRed</code>, <code>rgbBlue</code>, <code>rgbGold</code>…)</div>
+              <div class="resource-url">learn.microsoft.com/fr-fr/office/vba/api/excel.xlrgbcolor</div>
+            </div>
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </section>
+
+        <!-- ── SECTION 2 : Aide-mémoire ── -->
+        <section id="aide-memoire" aria-labelledby="h2-aide" class="content-section">
+          <h2 id="h2-aide" class="section-title">
+            <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
+            Aide-mémoire pratique — ColorIndex &amp; RGB
+          </h2>
+          <p>AutomateExcel propose le tableau de référence le plus complet pour les 56 couleurs <code>ColorIndex</code>, les valeurs <code>RGB</code> correspondantes et les constantes <code>vbColor</code>.</p>
+
+          <a href="https://www.automateexcel.com/vba/colorindex-rgb-colors/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="resource-card"
+             aria-label="AutomateExcel — tableau complet ColorIndex et RGB, s'ouvre dans un nouvel onglet">
+            <i class="bi bi-table resource-icon" aria-hidden="true"></i>
+            <div>
+              <div class="resource-title">AutomateExcel — ColorIndex Codes List &amp; RGB Colors</div>
+              <div class="resource-desc">Tableau complet ColorIndex 1–56 avec aperçu visuel, valeurs RGB et constantes vbColor</div>
+              <div class="resource-url">automateexcel.com/vba/colorindex-rgb-colors/</div>
+            </div>
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          </a>
+
+          <h3 style="margin-top:1.5rem;margin-bottom:.9rem;">Correspondances ColorIndex fréquentes</h3>
+          <div class="table-responsive" role="region" aria-label="Tableau ColorIndex / couleurs">
+            <table class="ref-table" aria-describedby="caption-colorindex">
+              <caption id="caption-colorindex" class="visually-hidden">Correspondance entre l'index de couleur Excel, le nom, la valeur hexadécimale et l'usage habituel</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ColorIndex</th>
+                  <th scope="col">Couleur</th>
+                  <th scope="col">Hex RGB</th>
+                  <th scope="col">Usage courant</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>1</code></td>
+                  <td><span style="display:inline-block;width:1.1rem;height:1.1rem;background:#000;border:1px solid #ccc;vertical-align:middle;border-radius:3px;" aria-hidden="true"></span>&nbsp;Noir</td>
+                  <td><code>#000000</code></td>
+                  <td>Police, bordures</td>
+                </tr>
+                <tr>
+                  <td><code>2</code></td>
+                  <td><span style="display:inline-block;width:1.1rem;height:1.1rem;background:#fff;border:1px solid #ccc;vertical-align:middle;border-radius:3px;" aria-hidden="true"></span>&nbsp;Blanc</td>
+                  <td><code>#FFFFFF</code></td>
+                  <td>Fond de cellule</td>
+                </tr>
+                <tr>
+                  <td><code>3</code></td>
+                  <td><span style="display:inline-block;width:1.1rem;height:1.1rem;background:#FF0000;border:1px solid #ccc;vertical-align:middle;border-radius:3px;" aria-hidden="true"></span>&nbsp;Rouge</td>
+                  <td><code>#FF0000</code></td>
+                  <td>Alertes, erreurs</td>
+                </tr>
+                <tr>
+                  <td><code>4</code></td>
+                  <td><span style="display:inline-block;width:1.1rem;height:1.1rem;background:#00FF00;border:1px solid #ccc;vertical-align:middle;border-radius:3px;" aria-hidden="true"></span>&nbsp;Vert vif</td>
+                  <td><code>#00FF00</code></td>
+                  <td>OK (ne pas utiliser seul)</td>
+                </tr>
+                <tr>
+                  <td><code>5</code></td>
+                  <td><span style="display:inline-block;width:1.1rem;height:1.1rem;background:#0000FF;border:1px solid #ccc;vertical-align:middle;border-radius:3px;" aria-hidden="true"></span>&nbsp;Bleu</td>
+                  <td><code>#0000FF</code></td>
+                  <td>En-têtes, titres</td>
+                </tr>
+                <tr>
+                  <td><code>6</code></td>
+                  <td><span style="display:inline-block;width:1.1rem;height:1.1rem;background:#FFFF00;border:1px solid #ccc;vertical-align:middle;border-radius:3px;" aria-hidden="true"></span>&nbsp;Jaune</td>
+                  <td><code>#FFFF00</code></td>
+                  <td>Surligneur</td>
+                </tr>
+                <tr>
+                  <td><code>-4142</code></td>
+                  <td><span style="display:inline-block;width:1.1rem;height:1.1rem;background:repeating-linear-gradient(45deg,#ccc,#ccc 2px,#fff 2px,#fff 8px);border:1px solid #ccc;vertical-align:middle;border-radius:3px;" aria-hidden="true"></span>&nbsp;Aucune</td>
+                  <td><code>xlColorIndexNone</code></td>
+                  <td>Supprimer la couleur</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ── SECTION 3 : Propriétés COM ── -->
+        <section id="proprietes-com" aria-labelledby="h2-props" class="content-section">
+          <h2 id="h2-props" class="section-title">
+            <i class="bi bi-terminal-fill" aria-hidden="true"></i>
+            Propriétés COM utilisées en PowerShell
+          </h2>
+          <p>En PowerShell via COM, les propriétés de colorisation s'appliquent aux objets <strong>cellules</strong>, <strong>polices</strong> et <strong>bordures</strong> de la même façon qu'en <a href="https://learn.microsoft.com/fr-fr/office/vba/api/overview/" title="Documentation VBA" target="_blank">VBA.</a> </p>
+
+          <!-- Code 1 : Interior -->
+          <div class="code-wrapper">
+            <div class="code-header" role="toolbar" aria-label="Barre d'outils du bloc — Interior">
+              <span class="code-lang">PowerShell · Interior — Fond de cellule</span>
+              <button class="copy-btn" type="button"
+                      aria-label="Copier le code Interior"
+                      data-target="code-interior">
+                <i class="bi bi-clipboard" aria-hidden="true"></i> Copier
+              </button>
+            </div>
+            <pre id="code-interior" tabindex="0" aria-label="Script PowerShell — couleur de fond de cellule"><span class="cm"># ── Fond de cellule via .Color (valeur BGR hexadécimale) ──────────────────────</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">1</span>,<span class="num">1</span>).Interior.<span class="kw">Color</span>      = <span class="num">0xFFFF00</span>   <span class="cm"># Jaune  (BGR ≡ RGB ici)</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">1</span>,<span class="num">2</span>).Interior.<span class="kw">Color</span>      = <span class="num">0xFF0000</span>   <span class="cm"># Bleu ! (pas rouge — voir §BGR)</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">1</span>,<span class="num">3</span>).Interior.<span class="kw">Color</span>      = <span class="num">0x0000FF</span>   <span class="cm"># Rouge  (pas bleu — voir §BGR)</span>
+
+<span class="cm"># ── Fond de cellule via .ColorIndex (palette 56 couleurs) ─────────────────────</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">2</span>,<span class="num">1</span>).Interior.<span class="kw">ColorIndex</span> = <span class="num">6</span>          <span class="cm"># Jaune (index 6)</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">2</span>,<span class="num">2</span>).Interior.<span class="kw">ColorIndex</span> = <span class="num">3</span>          <span class="cm"># Rouge (index 3)</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">2</span>,<span class="num">3</span>).Interior.<span class="kw">ColorIndex</span> = <span class="num">-4142</span>      <span class="cm"># Aucune couleur (supprimer)</span></pre>
+          </div>
+
+          <!-- Code 2 : Font -->
+          <div class="code-wrapper">
+            <div class="code-header" role="toolbar" aria-label="Barre d'outils du bloc — Font">
+              <span class="code-lang">PowerShell · Font — Couleur de police</span>
+              <button class="copy-btn" type="button"
+                      aria-label="Copier le code Font"
+                      data-target="code-font">
+                <i class="bi bi-clipboard" aria-hidden="true"></i> Copier
+              </button>
+            </div>
+            <pre id="code-font" tabindex="0" aria-label="Script PowerShell — couleur de police"><span class="cm"># ── Couleur de police via .Color ──────────────────────────────────────────────</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">1</span>,<span class="num">1</span>).Font.<span class="kw">Color</span>           = <span class="num">0x000000</span>   <span class="cm"># Noir</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">1</span>,<span class="num">2</span>).Font.<span class="kw">Color</span>           = <span class="num">0x0000FF</span>   <span class="cm"># Rouge (attention BGR !)</span>
+
+<span class="cm"># ── Couleur de police via .ColorIndex ─────────────────────────────────────────</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">1</span>,<span class="num">1</span>).Font.<span class="kw">ColorIndex</span>      = <span class="num">3</span>          <span class="cm"># Rouge</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">1</span>,<span class="num">2</span>).Font.<span class="kw">ColorIndex</span>      = <span class="num">1</span>          <span class="cm"># Noir</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">1</span>,<span class="num">3</span>).Font.<span class="kw">ColorIndex</span>      = <span class="num">2</span>          <span class="cm"># Blanc</span></pre>
+          </div>
+
+          <!-- Code 3 : Borders -->
+          <div class="code-wrapper">
+            <div class="code-header" role="toolbar" aria-label="Barre d'outils du bloc — Borders">
+              <span class="code-lang">PowerShell · Borders — Couleur de bordure</span>
+              <button class="copy-btn" type="button"
+                      aria-label="Copier le code Borders"
+                      data-target="code-border">
+                <i class="bi bi-clipboard" aria-hidden="true"></i> Copier
+              </button>
+            </div>
+            <pre id="code-border" tabindex="0" aria-label="Script PowerShell — couleur de bordure"><span class="cm"># ── Toutes les bordures d'une cellule ─────────────────────────────────────────</span>
+<span class="vr">$cell</span> = <span class="vr">$ws</span>.Cells.Item(<span class="num">1</span>,<span class="num">1</span>)
+<span class="vr">$cell</span>.Borders.<span class="kw">Color</span>                      = <span class="num">0x000000</span>   <span class="cm"># Noir</span>
+<span class="vr">$cell</span>.Borders.<span class="kw">Weight</span>                     = <span class="num">2</span>          <span class="cm"># xlThin = 2</span>
+
+<span class="cm"># ── Bordure spécifique (bord bas = xlEdgeBottom = 9) ──────────────────────────</span>
+<span class="vr">$cell</span>.Borders.Item(<span class="num">9</span>).<span class="kw">Color</span>             = <span class="num">0x0000FF</span>   <span class="cm"># Rouge (BGR)</span>
+<span class="vr">$cell</span>.Borders.Item(<span class="num">9</span>).<span class="kw">Weight</span>            = <span class="num">4</span>          <span class="cm"># xlMedium = 4</span>
+
+<span class="cm"># Constantes XlBordersIndex : 7=Left  8=Top  9=Bottom  10=Right</span></pre>
+          </div>
+        </section>
+
+        <!-- ── SECTION 4 : Piège BGR ── -->
+        <section id="piege-bgr" aria-labelledby="h2-bgr" class="content-section">
+          <h2 id="h2-bgr" class="section-title">
+            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+            ⚠&nbsp;Piège BGR vs RGB — Point critique
+          </h2>
+
+          <div class="alert-custom alert-warn" role="alert">
+            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+            <div>
+              <p><strong>Point critique :</strong> <br> la propriété <code>.Color</code> en COM Excel attend une valeur <strong>BGR</strong> (Bleu-Vert-Rouge) et <strong>non RGB</strong>. La fonction VBA <code>RGB()</code> n'est pas disponible nativement en PowerShell.</p>
+              <p>En conséquence, <code>0xFF0000</code> en COM donne du <strong>bleu</strong>, et non du rouge !</p>
+            </div>
+          </div>
+
+          <h3>Formule de conversion RGB&nbsp;→&nbsp;BGR en PowerShell</h3>
+
+          <div class="code-wrapper">
+            <div class="code-header" role="toolbar" aria-label="Barre d'outils — Conversion RGB BGR">
+              <span class="code-lang">PowerShell · Conversion RGB → BGR (valeur COM)</span>
+              <button class="copy-btn" type="button"
+                      aria-label="Copier la fonction de conversion"
+                      data-target="code-bgr">
+                <i class="bi bi-clipboard" aria-hidden="true"></i> Copier
+              </button>
+            </div>
+            <pre id="code-bgr" tabindex="0" aria-label="Fonction PowerShell de conversion RGB vers BGR"><span class="cm"># ── Fonction : RGB → valeur BGR attendue par COM Excel ────────────────────────</span>
+<span class="kw">function</span> <span class="str">ConvertTo-ExcelBGR</span> {
+    <span class="kw">param</span> (
+        [<span class="kw">int</span>]<span class="vr">$R</span>,   <span class="cm"># Rouge  0–255</span>
+        [<span class="kw">int</span>]<span class="vr">$G</span>,   <span class="cm"># Vert   0–255</span>
+        [<span class="kw">int</span>]<span class="vr">$B</span>    <span class="cm"># Bleu   0–255</span>
+    )
+    <span class="kw">return</span> (<span class="vr">$B</span> <span class="kw">-shl</span> <span class="num">16</span>) <span class="kw">-bor</span> (<span class="vr">$G</span> <span class="kw">-shl</span> <span class="num">8</span>) <span class="kw">-bor</span> <span class="vr">$R</span>
+}
+
+<span class="cm"># ── Exemples d'utilisation ────────────────────────────────────────────────────</span>
+<span class="vr">$rouge</span>  = ConvertTo-ExcelBGR <span class="num">255</span>   <span class="num">0</span>   <span class="num">0</span>   <span class="cm"># →      255  (0x0000FF)</span>
+<span class="vr">$vert</span>   = ConvertTo-ExcelBGR   <span class="num">0</span> <span class="num">200</span>   <span class="num">0</span>   <span class="cm"># →    51200  (0x00C800)</span>
+<span class="vr">$or</span>     = ConvertTo-ExcelBGR <span class="num">255</span> <span class="num">215</span>   <span class="num">0</span>   <span class="cm"># →    55295  (0x00D7FF)</span>
+<span class="vr">$navy</span>   = ConvertTo-ExcelBGR  <span class="num">11</span>  <span class="num">22</span>  <span class="num">40</span>   <span class="cm"># →  2627083  (0x28160B)</span>
+
+<span class="vr">$ws</span>.Cells.Item(<span class="num">1</span>,<span class="num">1</span>).Interior.Color = <span class="vr">$rouge</span>   <span class="cm"># Fond rouge ✓</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">1</span>,<span class="num">2</span>).Interior.Color = <span class="vr">$vert</span>    <span class="cm"># Fond vert  ✓</span>
+<span class="vr">$ws</span>.Cells.Item(<span class="num">1</span>,<span class="num">3</span>).Interior.Color = <span class="vr">$or</span>      <span class="cm"># Fond or    ✓</span></pre>
+          </div>
+
+          <div class="alert-custom alert-tip" role="note">
+            <i class="bi bi-lightbulb-fill" aria-hidden="true"></i>
+            <div>
+              <p><strong>Astuce :</strong> <br>
+                 pour éviter toute confusion, préférez <code>ColorIndex</code> (palette 56 couleurs) tant qu'une teinte précise n'est pas requise. <br>
+                  Utilisez <code>ConvertTo-ExcelBGR</code> uniquement pour les couleurs exactes, ou utilisez le convertisseur ci-dessous.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── SECTION 5 : Convertisseur interactif ── -->
+        <section id="convertisseur" aria-labelledby="h2-conv" class="content-section">
+          <h2 id="h2-conv" class="section-title">
+            <i class="bi bi-sliders" aria-hidden="true"></i>
+            Convertisseur interactif RGB&nbsp;→&nbsp;BGR
+          </h2>
+          <p>Choisissez une couleur pour obtenir instantanément les valeurs <strong>prêtes à l'emploi</strong> dans votre script PowerShell COM.</p>
+
+          <div class="converter-card">
+            <div class="converter-title">
+              <i class="bi bi-palette2" aria-hidden="true"></i>
+              Sélecteur de couleur
+            </div>
+
+            <div class="color-controls" role="group" aria-labelledby="conv-label">
+              <p id="conv-label" class="visually-hidden">Contrôles de sélection de la couleur</p>
+              <div>
+                <label for="colorPicker">Sélecteur visuel</label>
+                <input type="color" id="colorPicker" value="#FFD700"
+                       aria-describedby="hex-hint">
+              </div>
+              <div>
+                <label for="hexInput">Code hexadécimal</label>
+                <input type="text" id="hexInput"
+                       value="#FFD700"
+                       pattern="^#[0-9A-Fa-f]{6}$"
+                       maxlength="7"
+                       placeholder="#RRGGBB"
+                       autocomplete="off"
+                       spellcheck="false"
+                       aria-describedby="hex-hint">
+              </div>
+              <button class="convert-btn" id="convertBtn" type="button">
+                <i class="bi bi-arrow-repeat" aria-hidden="true"></i> Convertir
+              </button>
+            </div>
+            <p id="hex-hint" class="visually-hidden">Entrez un code hexadécimal RGB au format #RRGGBB (ex. #FF0000 pour rouge)</p>
+
+            <div class="results-grid" id="converterResults"
+                 aria-live="polite" aria-atomic="true"
+                 aria-label="Résultats de la conversion">
+              <div class="result-box">
+                <div class="result-label">Aperçu</div>
+                <div class="color-swatch" id="colorSwatch"
+                     style="background-color:#FFD700;"
+                     role="img"
+                     aria-label="Aperçu couleur #FFD700"></div>
+              </div>
+              <div class="result-box">
+                <div class="result-label">RGB Hex</div>
+                <div class="result-value" id="resRGB">#FFD700</div>
+              </div>
+              <div class="result-box">
+                <div class="result-label">BGR Hex (COM Excel)</div>
+                <div class="result-value" id="resBGR">0x00D7FF</div>
+              </div>
+              <div class="result-box">
+                <div class="result-label">BGR Décimal</div>
+                <div class="result-value" id="resDec">55295</div>
+              </div>
+              <div class="result-box full">
+                <div class="result-label">Script PowerShell prêt à l'emploi</div>
+                <div class="result-value" id="resPS" style="font-size:.9rem;">
+                  $ws.Cells.Item(1,1).Interior.Color = 0x00D7FF  # Or (#FFD700)
+                </div>
+              </div>
+            </div>
+          </div><!-- /converter-card -->
+        </section>
+
+      </div><!-- /col-lg-8 -->
+
+      <!-- ──── ASIDE : RÉFÉRENCE RAPIDE ──── -->
+      <aside role="complementary" aria-label="Panneau de référence rapide des propriétés COM" class="col-lg-4">
+        <div class="aside-card">
+          <h2 class="aside-title" id="h2-aside">
+            <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+            Référence rapide
+          </h2>
+
+          <p class="aside-subtitle">Propriétés <code>.Interior</code></p>
+          <ul class="prop-list" aria-label="Propriétés de l'objet Interior">
+            <li><div class="prop-name">.Color</div><div class="prop-desc">Valeur BGR entière (0–16&nbsp;777&nbsp;215)</div></li>
+            <li><div class="prop-name">.ColorIndex</div><div class="prop-desc">Index 1–56, ou <code>-4142</code> (aucune)</div></li>
+            <li><div class="prop-name">.Pattern</div><div class="prop-desc">Motif de remplissage</div></li>
+            <li><div class="prop-name">.TintAndShade</div><div class="prop-desc">Teinte : −1 (noir) → +1 (blanc)</div></li>
+          </ul>
+
+          <p class="aside-subtitle">Propriétés <code>.Font</code></p>
+          <ul class="prop-list" aria-label="Propriétés de l'objet Font">
+            <li><div class="prop-name">.Color</div><div class="prop-desc">Couleur du texte (BGR)</div></li>
+            <li><div class="prop-name">.ColorIndex</div><div class="prop-desc">Index 1–56 de la police</div></li>
+            <li><div class="prop-name">.ThemeColor</div><div class="prop-desc">Couleur du thème Office</div></li>
+          </ul>
+
+          <p class="aside-subtitle">Propriétés <code>.Borders</code></p>
+          <ul class="prop-list" aria-label="Propriétés de l'objet Borders">
+            <li><div class="prop-name">.Color</div><div class="prop-desc">Couleur de bordure (BGR)</div></li>
+            <li><div class="prop-name">.ColorIndex</div><div class="prop-desc">Index 1–56 de la bordure</div></li>
+            <li><div class="prop-name">.Weight</div><div class="prop-desc">2=thin · 3=medium · 4=thick</div></li>
+          </ul>
+
+          <p class="aside-subtitle">XlBordersIndex</p>
+          <ul class="prop-list" aria-label="Constantes XlBordersIndex">
+            <li><div class="prop-name">7</div><div class="prop-desc">xlEdgeLeft</div></li>
+            <li><div class="prop-name">8</div><div class="prop-desc">xlEdgeTop</div></li>
+            <li><div class="prop-name">9</div><div class="prop-desc">xlEdgeBottom</div></li>
+            <li><div class="prop-name">10</div><div class="prop-desc">xlEdgeRight</div></li>
+          </ul>
+
+          <hr style="border-color:var(--border-card);margin:1.25rem 0;">
+
+          <p class="aside-subtitle">Liens rapides</p>
+          <nav aria-label="Liens vers la documentation officielle">
+            <ul class="quick-links">
+              <li><a href="https://learn.microsoft.com/fr-fr/office/vba/api/excel.interior.color" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Interior.Color</a></li>
+              <li><a href="https://learn.microsoft.com/fr-fr/office/vba/api/excel.xlcolorindex" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>XlColorIndex</a></li>
+              <li><a href="https://learn.microsoft.com/fr-fr/office/vba/api/excel.xlrgbcolor" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>XlRgbColor</a></li>
+              <li><a href="https://www.automateexcel.com/vba/colorindex-rgb-colors/" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>ColorIndex (AutomateExcel)</a></li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+    </div><!-- /row -->
+  </div><!-- /container -->
+</main>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer role="contentinfo" class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">MODE 83</div>
+        <p class="footer-text">Formation TSSR · Draguignan (Var, France)</p>
+      </div>
+      <p class="footer-text" style="text-align:center;">
+        Couleurs Excel via PowerShell COM<br>
+        <small>Guide pédagogique — <time id="date-guide"></time><script>let d=new Date().toLocaleDateString("fr-FR",{month:"long",year:"numeric"});document.getElementById("date-guide").textContent=d.charAt(0).toUpperCase()+d.slice(1);</script></small>
+      </p>
+      <nav aria-label="Liens de documentation externe" class="footer-links">
+        <a href="https://learn.microsoft.com/fr-fr/powershell/" target="_blank" rel="noopener noreferrer">
+          <i class="bi bi-microsoft" aria-hidden="true"></i>PowerShell Docs
+        </a>
+        <a href="https://learn.microsoft.com/fr-fr/office/vba/api/overview/excel" target="_blank" rel="noopener noreferrer">
+          <i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i>Excel VBA API
+        </a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Bouton retour en haut -->
+<button class="back-to-top"
+        id="backToTop"
+        type="button"
+        aria-label="Retourner en haut de page"
+        title="Haut de page">
+  <i class="bi bi-chevron-up" aria-hidden="true"></i>
+</button>
+
+<!-- Bootstrap 5.3.0 JS bundle (deferred) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+        crossorigin="anonymous"></script>
+
+<script src="js/script.js" defer></script>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT PRINCIPAL
+═══════════════════════════════════════════ -->
+<script>
+
+</script>
+
+</body>
+</html>
